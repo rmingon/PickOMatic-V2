@@ -1,6 +1,6 @@
 # PickOMatic V2
 
-> **Place faster. Place smarter. The open-source motion controller that turns your pick-and-place ambitions into production reality.**
+> **An open hardware motion controller for desktop pick-and-place machines, on a RISC-V microcontroller with Ethernet.**
 
 <p align="center">
   <img src="3d.png" alt="PickOMatic V2 board, 3D render" width="720">
@@ -10,28 +10,31 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-CERN--OHL--S--2.0-blue" alt="License: CERN-OHL-S-2.0"></a>
   <img src="https://img.shields.io/badge/MCU-CH32V317VCT6%20(RISC--V)-orange" alt="MCU: CH32V317VCT6">
   <img src="https://img.shields.io/badge/EDA-KiCad-purple" alt="EDA: KiCad">
-  <img src="https://img.shields.io/badge/Status-Hardware%20V2-brightgreen" alt="Status">
+  <img src="https://img.shields.io/badge/Status-in%20development-d4a017" alt="Status: in development">
 </p>
 
 ---
 
-**PickOMatic V2** is a professional-grade, all-in-one motion control board designed from the ground up for desktop pick-and-place machines. It is the second generation of the [PickOMatic](https://github.com/rmingon/PickOMatic) motion controller, rebuilt around a modern 32-bit **RISC-V** microcontroller with native **Ethernet** and **USB-C** connectivity.
+**PickOMatic V2** is an all-in-one motion control board for desktop pick-and-place machines. It is the second generation of the [PickOMatic](https://github.com/rmingon/PickOMatic) motion controller, rebuilt around a modern 32-bit **RISC-V** microcontroller with native **Ethernet** and **USB-C** connectivity.
 
-One board drives the entire machine: gantry, picker heads, nozzles, vacuum, lighting and feedback, with no shields, no breakout spaghetti and no compromises.
+One board drives the entire machine: gantry, picker heads, nozzles, vacuum, lighting and feedback, with no shields and no breakout boards.
+
+> [!IMPORTANT]
+> The board is designed and routed, and the firmware is in progress. Read the [known issues](#known-issues) before you order one.
 
 ## Highlights
 
 - **RISC-V power** : WCH **CH32V317VCT6** (QingKe 32-bit RISC-V core, LQFP-100), a massive leap over the 8-bit ATmega2560 of V1
 - **7 stepper channels** : on-board **DRV8825** drivers for the XY gantry, Z axis and auxiliary picker-head axes, each with per-channel microstepping selection (M0/M1/M2 solder jumpers) and current trim
-- **Ethernet on board** : integrated PHY with RJ45 magjack (HR911105A) for fast, reliable G-code streaming over the network
-- **USB-C** : modern connectivity for setup, control and firmware workflows
+- **Ethernet on board** : integrated PHY with RJ45 magjack (HR911105A), for G-code streaming over the network (firmware support planned)
+- **USB-C** : setup, control and firmware updates
 - **Vacuum and pneumatics** : dedicated relay outputs (NC-COM-NO) for the vacuum pump and pneumatic accessories
 - **3 servo outputs** : independent nozzle height / rotation control per picker head
 - **5 endstop inputs** : dedicated limit-switch inputs for X, Y and Z homing (dual X and dual Y supported)
 - **Inspection lighting** : dedicated LED control output for camera lighting
 - **Operator feedback** : on-board buzzer and status LEDs
 - **Expansion ready** : I²C bus, custom headers, FTDI UART header, SWD debug port and BOOT jumpers
-- **Clean power architecture** : single 12 V input with on-board buck converters (TPS562200) and LDO rails for logic
+- **Clean power architecture** : single 12 V input with an on-board buck converter (TPS562200) and LDO rails for logic
 
 ## What's new in V2
 
@@ -64,8 +67,24 @@ One board drives the entire machine: gantry, picker heads, nozzles, vacuum, ligh
 | Debug | SWD (SWCLK/SWDIO), BOOT0/BOOT1 jumpers, reset button |
 | Feedback | Buzzer, status LEDs |
 | Power input | 12 V DC via screw terminal |
-| Power rails | 12 V motor rail, 5 V and 3.3 V logic rails (TPS562200 buck converters + LDOs) |
+| Power rails | 12 V motor rail, 5 V and 3.3 V logic rails (TPS562200 buck converter + LDOs) |
 | Form factor | 4-corner mounting holes, screw-terminal I/O on board edges |
+
+## Status
+
+| | |
+|---|---|
+| Schematic and PCB | designed and routed |
+| Firmware | [grblHAL port](https://github.com/rmingon/grblHAL-CH32V31x) in progress: steppers, limits, relays and servos written, serial link and settings storage still to come |
+| Ethernet | wired on the board, firmware support planned |
+
+## Known issues
+
+To fix in the next board revision:
+
+- **USB-C, CC pins**: CC1 and CC2 are not connected. Without a 5.1 kΩ pull-down on each, a USB-C to USB-C cable does not work.
+- **USB-C, data pins**: D+ and D- are routed on one side of the connector only, so the plug works in one orientation. Use a USB-A to USB-C cable, and turn the plug over if the board is not detected.
+- **12 V bulk capacitors**: the ten 6.3 × 5.7 mm electrolytic capacitors on the motor rail are labelled `100n` in the schematic. This value is wrong for these parts: check it before you order.
 
 ## Repository structure
 
@@ -108,7 +127,3 @@ This project is open-source hardware, released under the **CERN Open Hardware Li
 You may use, study, modify, manufacture and distribute this design, provided that any modified versions are released under the same licence and that source is made available. See [LICENSE](LICENSE) for the full text.
 
 Copyright © 2026 [rmingon](https://github.com/rmingon)
-
----
-
-<p align="center"><i>PickOMatic V2, because your components deserve to be placed with confidence.</i></p>
