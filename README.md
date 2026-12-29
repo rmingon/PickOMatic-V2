@@ -107,7 +107,7 @@ PickOMatic-V2/
    ```bash
    git clone https://github.com/rmingon/PickOMatic-V2.git
    ```
-2. **Open** `hardware/hardware.kicad_pro` in [KiCad](https://www.kicad.org/) (version 8 or later recommended)
+2. **Open** `hardware/hardware.kicad_pro` in [KiCad](https://www.kicad.org/) (version 10 or later)
 3. **Review** the schematic and PCB, then export Gerbers and the BOM for your fab house
 4. **Assemble**, set the DRV8825 current limits, configure microstepping with the solder jumpers, and connect your motors, endstops, servos and vacuum pump
 5. **Flash** your firmware via SWD or the FTDI/BOOT bootloader path, and start placing parts
